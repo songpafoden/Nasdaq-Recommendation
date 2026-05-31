@@ -1,0 +1,21 @@
+{
+  "Technology": [
+    "AAPL", "MSFT", "NVDA", "AMD", "INTC", "QCOM", "AVGO", "TXN",
+    "MU", "AMAT", "LRCX", "KLAC", "MRVL", "SNPS", "CDNS",
+    "FTNT", "PANW", "CRWD", "ZS", "NET"
+  ],
+  "Healthcare": [
+    "AMGN", "GILD", "BIIB", "IDXX", "ILMN", "DXCM",
+    "MRNA", "VRTX", "ALNY", "PODD", "HOLX", "ALGN", "REGN"
+  ],
+  "Consumer": [
+    "AMZN", "TSLA", "COST", "SBUX", "NFLX",
+    "ABNB", "BKNG", "EBAY", "ROST", "DLTR"
+  ],
+  "Fintech": [
+    "PYPL", "COIN", "MELI", "SOFI", "AFRM"
+  ],
+  "Communications": [
+    "GOOGL", "META", "ZM", "DOCU", "TTWO"
+  ]
+}
