@@ -174,15 +174,27 @@ function renderResults(data) {
 
     const header = document.createElement('div');
     header.className = 'stock-header';
-    header.innerHTML = `
-      <div>
-        <div class="stock-ticker">${i + 1}. ${s.ticker}</div>
-        <div class="stock-name">${s.name}</div>
-      </div>
-      <div class="stock-price">
-        $${s.current_price.toFixed(2)}
-        <span class="${changeClass}"> ${changeSign}${s.change_percent.toFixed(2)}%</span>
-      </div>`;
+
+    const infoDiv = document.createElement('div');
+    const tickerDiv = document.createElement('div');
+    tickerDiv.className = 'stock-ticker';
+    tickerDiv.textContent = `${i + 1}. ${s.ticker}`;
+    const nameDiv = document.createElement('div');
+    nameDiv.className = 'stock-name';
+    nameDiv.textContent = s.name;
+    infoDiv.appendChild(tickerDiv);
+    infoDiv.appendChild(nameDiv);
+
+    const priceDiv = document.createElement('div');
+    priceDiv.className = 'stock-price';
+    priceDiv.textContent = `$${s.current_price.toFixed(2)}`;
+    const changeSpan = document.createElement('span');
+    changeSpan.className = changeClass;
+    changeSpan.textContent = ` ${changeSign}${s.change_percent.toFixed(2)}%`;
+    priceDiv.appendChild(changeSpan);
+
+    header.appendChild(infoDiv);
+    header.appendChild(priceDiv);
     card.appendChild(header);
 
     const stats = document.createElement('div');
