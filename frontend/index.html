@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>나스닥 종목 추천</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>나스닥 종목 추천</h1>
+    <p class="subtitle">내 투자 성향에 맞는 종목을 찾아보세요.</p>
+
+    <section id="test-section">
+      <form id="test-form">
+        <div id="questions-container"></div>
+
+        <fieldset class="sector-group">
+          <legend>관심 섹터를 선택하세요 (복수 선택 가능)</legend>
+          <div id="sectors-container"></div>
+        </fieldset>
+
+        <button type="submit" id="submit-btn">추천 받기</button>
+      </form>
+    </section>
+
+    <section id="result-section" class="hidden">
+      <div id="profile-summary"></div>
+      <div id="stocks-container"></div>
+      <button id="retry-btn">다시 테스트하기</button>
+      <p class="disclaimer">본 서비스는 투자 참고용이며, 법적 책임을 지지 않습니다.</p>
+    </section>
+
+    <div id="loading" class="hidden">
+      <div class="spinner"></div>
+      <p>성향을 분석하고 종목을 추천하는 중...</p>
+    </div>
+
+    <div id="error-msg" class="hidden"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
