@@ -6,7 +6,10 @@ from fastapi.staticfiles import StaticFiles
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
+import logging
 from dotenv import load_dotenv
+
+logger = logging.getLogger(__name__)
 
 from backend.models import RecommendRequest, RecommendResponse, StockInfo
 from backend.profile_service import calculate_scores, generate_profile_summary
@@ -77,6 +80,12 @@ async def recommend(request: Request, body: RecommendRequest):
                 week_52_low=stock["week_52_low"],
                 reason=rec["reason"],
             ))
+
+    if len(result_stocks) < len(recommendations):
+        logger.warning(
+            "AI recommended %d tickers but only %d matched candidate pool",
+            len(recommendations), len(result_stocks)
+        )
 
     return RecommendResponse(
         profile_summary=summary,
