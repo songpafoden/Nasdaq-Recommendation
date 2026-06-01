@@ -2,11 +2,13 @@ def calculate_scores(answers: dict[str, int]) -> dict[str, float]:
     risk_tolerance = (answers["risk_loss"] + answers["market_crash"]) / 2 * 2
     time_horizon = answers["time_horizon"] * 2
     growth_preference = (answers["return_expectation"] + answers["investment_style"]) / 2 * 2
+    experience_level = answers["experience"] * 2
 
     return {
         "risk_tolerance": round(risk_tolerance, 1),
         "time_horizon": round(time_horizon, 1),
         "growth_preference": round(growth_preference, 1),
+        "experience_level": round(experience_level, 1),
     }
 
 
@@ -38,9 +40,16 @@ def generate_profile_summary(scores: dict[str, float], sectors: list[str]) -> st
 
     sector_text = ", ".join(sectors) if sectors else "전 섹터"
 
+    exp = scores.get("experience_level", 6.0)
+    if exp <= 4:
+        exp_desc = "투자 경험이 적은 편이다"
+    else:
+        exp_desc = "투자 경험이 있는 편이다"
+
     return (
         f"이 투자자는 {risk_desc}. "
         f"{time_desc}. "
         f"{growth_desc}. "
+        f"{exp_desc}. "
         f"관심 섹터는 {sector_text}이다."
     )
