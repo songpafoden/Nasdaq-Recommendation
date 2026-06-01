@@ -208,7 +208,10 @@ function renderResults(data) {
     ].forEach(([label, value]) => {
       const stat = document.createElement('div');
       stat.className = 'stat';
-      stat.innerHTML = `${label}<span>${value}</span>`;
+      stat.textContent = label;
+      const span = document.createElement('span');
+      span.textContent = value;
+      stat.appendChild(span);
       stats.appendChild(stat);
     });
     card.appendChild(stats);
