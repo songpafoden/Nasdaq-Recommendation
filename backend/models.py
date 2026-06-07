@@ -1,5 +1,12 @@
 from pydantic import BaseModel, Field
-from typing import Optional
+from typing import Optional, Literal
+
+Sector = Literal[
+    "AI_Semiconductors", "Cloud_SaaS", "Cybersecurity",
+    "Biotech", "Medical_Devices",
+    "Ecommerce_Consumer", "Fintech",
+    "Social_Media", "Media_Entertainment", "EV_Mobility",
+]
 
 
 class QuestionAnswer(BaseModel):
@@ -8,8 +15,8 @@ class QuestionAnswer(BaseModel):
 
 
 class RecommendRequest(BaseModel):
-    answers: list[QuestionAnswer]
-    sectors: list[str]
+    answers: list[QuestionAnswer] = Field(max_length=20)
+    sectors: list[Sector] = Field(max_length=10)
 
 
 class StockInfo(BaseModel):
@@ -28,4 +35,5 @@ class StockInfo(BaseModel):
 class RecommendResponse(BaseModel):
     profile_summary: str
     scores: dict[str, float]
-    stocks: list[StockInfo]
+    conservative: list[StockInfo]
+    aggressive: list[StockInfo]
