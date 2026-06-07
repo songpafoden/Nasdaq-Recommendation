@@ -1,20 +1,38 @@
+_SECTOR_LABELS: dict[str, str] = {
+    "AI_Semiconductors":   "AI·반도체",
+    "Cloud_SaaS":          "클라우드·SaaS",
+    "Cybersecurity":       "사이버보안",
+    "Biotech":             "바이오테크",
+    "Medical_Devices":     "의료기기·헬스",
+    "Ecommerce_Consumer":  "이커머스·소비",
+    "Fintech":             "핀테크",
+    "Social_Media":        "소셜미디어·광고",
+    "Media_Entertainment": "미디어·엔터",
+    "EV_Mobility":         "EV·모빌리티",
+}
+
+
 def calculate_scores(answers: dict[str, int]) -> dict[str, float]:
-    risk_tolerance = (answers["risk_loss"] + answers["market_crash"]) / 2 * 2
-    time_horizon = answers["time_horizon"] * 2
-    growth_preference = (answers["return_expectation"] + answers["investment_style"]) / 2 * 2
-    experience_level = answers["experience"] * 2
+    risk_tolerance = (
+        answers["risk_loss"] + answers["market_crash"] + answers["volatility_comfort"]
+    ) / 3 * 2
+    time_horizon = (answers["time_horizon"] + answers["rebalancing"]) / 2 * 2
+    growth_preference = (
+        answers["return_expectation"] + answers["investment_style"] + answers["dividend_preference"]
+    ) / 3 * 2
+    experience_level = (answers["experience"] + answers["knowledge"]) / 2 * 2
 
     return {
-        "risk_tolerance": round(risk_tolerance, 1),
-        "time_horizon": round(time_horizon, 1),
+        "risk_tolerance":   round(risk_tolerance, 1),
+        "time_horizon":     round(time_horizon, 1),
         "growth_preference": round(growth_preference, 1),
         "experience_level": round(experience_level, 1),
     }
 
 
 def generate_profile_summary(scores: dict[str, float], sectors: list[str]) -> str:
-    risk = scores["risk_tolerance"]
-    time = scores["time_horizon"]
+    risk   = scores["risk_tolerance"]
+    time   = scores["time_horizon"]
     growth = scores["growth_preference"]
 
     if risk <= 3:
@@ -38,13 +56,14 @@ def generate_profile_summary(scores: dict[str, float], sectors: list[str]) -> st
     else:
         growth_desc = "높은 성장 가능성을 가진 종목을 선호한다"
 
-    sector_text = ", ".join(sectors) if sectors else "전 섹터"
-
     exp = scores.get("experience_level", 6.0)
     if exp <= 4:
         exp_desc = "투자 경험이 적은 편이다"
     else:
         exp_desc = "투자 경험이 있는 편이다"
+
+    labels = [_SECTOR_LABELS.get(s, s) for s in sectors]
+    sector_text = ", ".join(labels) if labels else "전 섹터"
 
     return (
         f"이 투자자는 {risk_desc}. "
