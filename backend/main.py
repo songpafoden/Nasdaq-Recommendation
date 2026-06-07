@@ -6,6 +6,7 @@ from fastapi.staticfiles import StaticFiles
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
+import asyncio
 import logging
 from dotenv import load_dotenv
 
@@ -23,16 +24,18 @@ app = FastAPI(title="나스닥 종목 추천")
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
+_ALLOWED_ORIGINS = os.getenv("ALLOWED_ORIGINS", "http://localhost:8000").split(",")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=_ALLOWED_ORIGINS,
+    allow_methods=["POST", "GET"],
+    allow_headers=["Content-Type"],
 )
 
 REQUIRED_QUESTIONS = {
     "risk_loss", "time_horizon", "market_crash",
     "return_expectation", "investment_style", "experience",
+    "volatility_comfort", "rebalancing", "dividend_preference", "knowledge",
 }
 
 
@@ -55,42 +58,59 @@ async def recommend(request: Request, body: RecommendRequest):
     summary = generate_profile_summary(scores, body.sectors)
 
     candidate_tickers = get_candidates(body.sectors)
-    stocks_data = get_stock_data(candidate_tickers)
+    stocks_data = await get_stock_data(candidate_tickers)
 
     if not stocks_data:
         raise HTTPException(status_code=503, detail="주가 데이터를 가져올 수 없습니다.")
 
     profile = {"scores": scores, "summary": summary}
-    recommendations = get_recommendations(profile, stocks_data)
+    try:
+        con_recs, agg_recs = await asyncio.gather(
+            get_recommendations(profile, stocks_data, "conservative"),
+            get_recommendations(profile, stocks_data, "aggressive"),
+        )
+    except RuntimeError:
+        raise HTTPException(status_code=503, detail="추천 생성에 실패했습니다. 잠시 후 다시 시도하세요.")
 
     stocks_by_ticker = {s["ticker"]: s for s in stocks_data}
-    result_stocks = []
-    for rec in recommendations:
-        stock = stocks_by_ticker.get(rec["ticker"])
-        if stock:
-            result_stocks.append(StockInfo(
-                ticker=stock["ticker"],
-                name=stock["name"],
-                current_price=stock["current_price"],
-                change_percent=stock["change_percent"],
-                per=stock.get("per"),
-                beta=stock.get("beta"),
-                market_cap=stock.get("market_cap"),
-                week_52_high=stock["week_52_high"],
-                week_52_low=stock["week_52_low"],
-                reason=rec["reason"],
-            ))
 
-    if len(result_stocks) < len(recommendations):
+    def _build_list(recs: list[dict]) -> list[StockInfo]:
+        result = []
+        for rec in recs:
+            stock = stocks_by_ticker.get(rec["ticker"])
+            if stock:
+                result.append(StockInfo(
+                    ticker=stock["ticker"],
+                    name=stock["name"],
+                    current_price=stock["current_price"],
+                    change_percent=stock["change_percent"],
+                    per=stock.get("per"),
+                    beta=stock.get("beta"),
+                    market_cap=stock.get("market_cap"),
+                    week_52_high=stock["week_52_high"],
+                    week_52_low=stock["week_52_low"],
+                    reason=rec["reason"],
+                ))
+        return result
+
+    conservative_stocks = _build_list(con_recs)
+    aggressive_stocks = _build_list(agg_recs)
+
+    if not conservative_stocks and not aggressive_stocks:
+        raise HTTPException(status_code=502, detail="추천 결과와 후보 종목이 일치하지 않습니다.")
+
+    if len(conservative_stocks) < len(con_recs) or len(aggressive_stocks) < len(agg_recs):
         logger.warning(
-            "AI recommended %d tickers but only %d matched candidate pool",
-            len(recommendations), len(result_stocks)
+            "Ticker mismatch — conservative %d/%d, aggressive %d/%d",
+            len(conservative_stocks), len(con_recs),
+            len(aggressive_stocks), len(agg_recs),
         )
 
     return RecommendResponse(
         profile_summary=summary,
         scores=scores,
-        stocks=result_stocks,
+        conservative=conservative_stocks,
+        aggressive=aggressive_stocks,
     )
 
 

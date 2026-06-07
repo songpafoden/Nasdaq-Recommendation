@@ -1,21 +1,41 @@
 {
-  "Technology": [
-    "AAPL", "MSFT", "NVDA", "AMD", "INTC", "QCOM", "AVGO", "TXN",
+  "AI_Semiconductors": [
+    "AAPL", "NVDA", "AMD", "INTC", "QCOM", "AVGO", "TXN",
     "MU", "AMAT", "LRCX", "KLAC", "MRVL", "SNPS", "CDNS",
-    "FTNT", "PANW", "CRWD", "ZS", "NET"
+    "PLTR", "APP", "ANSS"
   ],
-  "Healthcare": [
-    "AMGN", "GILD", "BIIB", "IDXX", "ILMN", "DXCM",
-    "MRNA", "VRTX", "ALNY", "PODD", "HOLX", "ALGN", "REGN"
+  "Cloud_SaaS": [
+    "MSFT", "ADBE", "INTU", "WDAY", "TEAM", "DDOG",
+    "MDB", "OKTA", "HUBS", "VEEV", "CRM", "ORCL"
   ],
-  "Consumer": [
-    "AMZN", "TSLA", "COST", "SBUX", "NFLX",
-    "ABNB", "BKNG", "EBAY", "ROST", "DLTR"
+  "Cybersecurity": [
+    "FTNT", "PANW", "CRWD", "ZS", "NET", "CYBR", "TENB"
+  ],
+  "Biotech": [
+    "MRNA", "BIIB", "VRTX", "ALNY", "BMRN",
+    "SRPT", "ARWR", "RGEN", "INCY", "REGN"
+  ],
+  "Medical_Devices": [
+    "AMGN", "GILD", "IDXX", "ILMN", "DXCM",
+    "PODD", "HOLX", "ALGN", "ISRG", "EXAS", "NTRA"
+  ],
+  "Ecommerce_Consumer": [
+    "AMZN", "COST", "SBUX", "NFLX", "ABNB",
+    "BKNG", "EBAY", "ROST", "DLTR", "LULU",
+    "MNST", "CELH", "DKNG", "EXPE", "WYNN", "PDD", "JD"
   ],
   "Fintech": [
-    "PYPL", "COIN", "MELI", "SOFI", "AFRM"
+    "PYPL", "COIN", "MELI", "SOFI", "AFRM",
+    "HOOD", "UPST", "RELY", "FLYW", "LPRO",
+    "JKHY", "FISV", "NRDS", "PAYO", "CWAN"
   ],
-  "Communications": [
-    "GOOGL", "META", "ZM", "DOCU", "TTWO"
+  "Social_Media": [
+    "GOOGL", "META", "MTCH", "IAC", "NTES", "BIDU", "WBD", "FOXA"
+  ],
+  "Media_Entertainment": [
+    "TTWO", "CMCSA", "CHTR", "LBTYA", "SIRI", "ZM", "DOCU"
+  ],
+  "EV_Mobility": [
+    "TSLA", "RIVN", "LYFT", "CHPT", "ENPH", "SEDG", "PLUG", "FCEL", "BLNK"
   ]
 }
