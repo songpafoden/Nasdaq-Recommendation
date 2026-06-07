@@ -1,12 +1,12 @@
-# 나스닥 종목 추천
+# 종목핏 — 나스닥 종목 추천
 
-투자 성향 테스트를 기반으로 나스닥 종목 5개를 추천하는 웹앱.
+10문항 투자 성향 테스트와 관심 섹터를 입력하면, HyperCLOVA X가 Finnhub 실시간 재무지표를 참고해 나스닥 종목을 **보수·공격 두 전략으로 각 5개씩** 추천하는 웹앱.
 
 ## 준비물
 
 - Python 3.11 이상
-- 네이버 클라우드 플랫폼 계정 → CLOVA Studio 테스트 앱 생성 후 API 키 발급
-  ([clovastudio.naver.com](https://clovastudio.naver.com))
+- **Clova Studio** 테스트 앱 API 키 — [clovastudio.naver.com](https://clovastudio.naver.com) 에서 발급
+- **Finnhub** API 키 — [finnhub.io](https://finnhub.io) 에서 무료 발급
 
 ## 설치 및 실행
 
@@ -16,7 +16,9 @@ pip install -r requirements.txt
 
 # 환경변수 설정
 cp .env.example .env
-# .env 파일을 열고 CLOVA_STUDIO_API_KEY, CLOVA_APIGW_API_KEY 에 실제 키 입력
+# .env 파일을 열고 아래 두 키 입력
+#   CLOVA_STUDIO_API_KEY=<Clova Studio 테스트 앱 키>
+#   FINNHUB_API_KEY=<Finnhub API 키>
 
 # 서버 실행
 uvicorn backend.main:app --reload --port 8000
@@ -24,14 +26,30 @@ uvicorn backend.main:app --reload --port 8000
 
 브라우저에서 `http://localhost:8000` 접속
 
+## 사용 흐름
+
+1. **10문항** 투자 성향 테스트 응답 (위험 허용도·투자 기간·성장 선호도·경험)
+2. **10개 섹터** 중 관심 섹터 복수 선택
+3. **추천 받기** 클릭 → 보수·공격 두 탭으로 각 5종목 + 한국어 추천 이유 확인
+
 ## 테스트 실행
 
 ```bash
 pytest tests/ -v
 ```
 
+## 주요 기술 스택
+
+| 구성 | 내용 |
+|------|------|
+| 백엔드 | FastAPI (Python) |
+| AI | HyperCLOVA X HCX-005 (Clova Studio v3 API) |
+| 주가 데이터 | Finnhub API (실시간, 병렬 조회) |
+| 프론트엔드 | Vanilla JS (XSS 방지: textContent 전용) |
+| 테스트 | pytest / AsyncMock (22 passed) |
+
 ## 주의사항
 
 - 본 서비스는 투자 참고용이며, 법적 책임을 지지 않습니다.
-- API 키는 절대 git에 커밋하지 마세요 (`.env` 는 `.gitignore` 에 포함됨).
-- rate limiting: `/api/recommend` IP당 분당 3회 제한.
+- API 키는 절대 git에 커밋하지 마세요 (`.env`는 `.gitignore`에 포함됨).
+- `/api/recommend` IP당 분당 3회 rate limit 적용.
