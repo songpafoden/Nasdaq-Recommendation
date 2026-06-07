@@ -1,0 +1,57 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.5, pytest-8.2.0, pluggy-1.6.0 -- C:\Python314\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Administrator\Downloads\claude-code\nasdaq-recommender
+plugins: anyio-4.13.0
+collecting ... collected 22 items
+
+tests/test_ai_service.py::test_build_prompt_contains_profile_summary PASSED [  4%]
+tests/test_ai_service.py::test_build_prompt_contains_ticker PASSED       [  9%]
+tests/test_ai_service.py::test_parse_content_plain_json PASSED           [ 13%]
+tests/test_ai_service.py::test_parse_content_with_code_fence PASSED      [ 18%]
+tests/test_ai_service.py::test_get_recommendations_returns_list PASSED   [ 22%]
+tests/test_ai_service.py::test_get_recommendations_aggressive_persona PASSED [ 27%]
+tests/test_ai_service.py::test_get_recommendations_raises_on_api_error PASSED [ 31%]
+tests/test_ai_service.py::test_get_recommendations_bad_json_raises PASSED [ 36%]
+tests/test_main.py::test_health_check PASSED                             [ 40%]
+tests/test_main.py::test_recommend_empty_sectors_returns_400 PASSED      [ 45%]
+tests/test_main.py::test_recommend_missing_question_returns_400 PASSED   [ 50%]
+tests/test_main.py::test_recommend_success PASSED                        [ 54%]
+tests/test_profile_service.py::test_calculate_scores_minimum PASSED      [ 59%]
+tests/test_profile_service.py::test_calculate_scores_maximum PASSED      [ 63%]
+tests/test_profile_service.py::test_calculate_scores_midpoint PASSED     [ 68%]
+tests/test_profile_service.py::test_generate_profile_summary_contains_sectors PASSED [ 72%]
+tests/test_profile_service.py::test_generate_profile_summary_low_risk PASSED [ 77%]
+tests/test_stock_service.py::test_get_candidates_ai_semiconductors PASSED [ 81%]
+tests/test_stock_service.py::test_get_candidates_deduplicates PASSED     [ 86%]
+tests/test_stock_service.py::test_get_candidates_multiple_sectors PASSED [ 90%]
+tests/test_stock_service.py::test_get_stock_data_returns_list PASSED     [ 95%]
+tests/test_stock_service.py::test_get_stock_data_handles_exception PASSED [100%]
+
+============================== warnings summary ===============================
+..\..\..\..\..\Python314\Lib\site-packages\starlette\formparsers.py:12
+  C:\Python314\Lib\site-packages\starlette\formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
+    import multipart
+
+tests/test_main.py::test_health_check
+tests/test_main.py::test_health_check
+  C:\Python314\Lib\site-packages\fastapi\routing.py:211: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    is_coroutine = asyncio.iscoroutinefunction(dependant.call)
+
+tests/test_main.py::test_health_check
+  C:\Python314\Lib\site-packages\slowapi\extension.py:717: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(func):
+
+tests/test_main.py: 10 warnings
+  C:\Python314\Lib\site-packages\starlette\_utils.py:42: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    return asyncio.iscoroutinefunction(obj) or (
+
+tests/test_main.py::test_health_check
+tests/test_main.py::test_recommend_empty_sectors_returns_400
+tests/test_main.py::test_recommend_missing_question_returns_400
+tests/test_main.py::test_recommend_success
+  C:\Python314\Lib\site-packages\starlette\_utils.py:43: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    callable(obj) and asyncio.iscoroutinefunction(obj.__call__)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 22 passed, 18 warnings in 0.96s =======================
