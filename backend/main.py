@@ -76,9 +76,11 @@ async def recommend(request: Request, body: RecommendRequest):
 
     def _build_list(recs: list[dict]) -> list[StockInfo]:
         result = []
+        seen = set()
         for rec in recs:
             stock = stocks_by_ticker.get(rec["ticker"])
-            if stock:
+            if stock and rec["ticker"] not in seen and len(result) < 5:
+                seen.add(rec["ticker"])
                 result.append(StockInfo(
                     ticker=stock["ticker"],
                     name=stock["name"],

@@ -485,9 +485,10 @@ async function submit() {
     });
     if (!res.ok) {
       let detail = '일시적인 분석 오류예요. 입력값은 그대로 남겨두었으니 잠시 후 다시 시도해 주세요.';
+      if (res.status === 429) detail = '요청이 너무 많아요. 1분 뒤에 다시 시도해 주세요.';
       try {
         const err = await res.json();
-        if (err && err.detail) detail = err.detail;
+        if (err && typeof err.detail === 'string') detail = err.detail;
       } catch (_) { /* JSON 아님 — 기본 메시지 유지 */ }
       throw new Error(detail);
     }
@@ -500,6 +501,7 @@ async function submit() {
     renderResult();
     renderActionbar();
   } catch (err) {
+    clearInterval(loadingTimer);
     state.error = err.message || '네트워크 오류가 발생했어요. 잠시 후 다시 시도해 주세요.';
     state.view = 'input';
     renderInput();
