@@ -101,7 +101,11 @@ async def get_recommendations(profile: dict, stocks: list[dict], persona: str) -
     }
 
     async with httpx.AsyncClient(timeout=30.0) as client:
-        response = await client.post(_ENDPOINT, headers=headers, json=body)
+        try:
+            response = await client.post(_ENDPOINT, headers=headers, json=body)
+        except httpx.HTTPError as e:
+            logger.error("Clova request failed: %r", e)
+            raise RuntimeError("upstream_unavailable") from e
 
     if response.status_code != 200:
         logger.error("Clova API error %s: %s", response.status_code, response.text)
@@ -110,7 +114,10 @@ async def get_recommendations(profile: dict, stocks: list[dict], persona: str) -
     try:
         content = response.json()["result"]["message"]["content"]
         data = _parse_content(content)
-        return data["recommendations"]
-    except (KeyError, ValueError) as e:
+        return [
+            {"ticker": str(r["ticker"]).strip().upper(), "reason": str(r["reason"])}
+            for r in data["recommendations"]
+        ]
+    except (KeyError, TypeError, ValueError) as e:
         logger.error("Clova response parse error: %s", e)
         raise RuntimeError("upstream_bad_response")

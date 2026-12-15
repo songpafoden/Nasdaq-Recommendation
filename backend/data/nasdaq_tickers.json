@@ -2,14 +2,14 @@
   "AI_Semiconductors": [
     "AAPL", "NVDA", "AMD", "INTC", "QCOM", "AVGO", "TXN",
     "MU", "AMAT", "LRCX", "KLAC", "MRVL", "SNPS", "CDNS",
-    "PLTR", "APP", "ANSS"
+    "PLTR", "APP"
   ],
   "Cloud_SaaS": [
     "MSFT", "ADBE", "INTU", "WDAY", "TEAM", "DDOG",
-    "MDB", "OKTA", "HUBS", "VEEV", "CRM", "ORCL"
+    "MDB", "OKTA"
   ],
   "Cybersecurity": [
-    "FTNT", "PANW", "CRWD", "ZS", "NET", "CYBR", "TENB"
+    "FTNT", "PANW", "CRWD", "ZS", "TENB"
   ],
   "Biotech": [
     "MRNA", "BIIB", "VRTX", "ALNY", "BMRN",
@@ -17,7 +17,7 @@
   ],
   "Medical_Devices": [
     "AMGN", "GILD", "IDXX", "ILMN", "DXCM",
-    "PODD", "HOLX", "ALGN", "ISRG", "EXAS", "NTRA"
+    "PODD", "ALGN", "ISRG", "NTRA"
   ],
   "Ecommerce_Consumer": [
     "AMZN", "COST", "SBUX", "NFLX", "ABNB",
@@ -26,16 +26,16 @@
   ],
   "Fintech": [
     "PYPL", "COIN", "MELI", "SOFI", "AFRM",
-    "HOOD", "UPST", "RELY", "FLYW", "LPRO",
-    "JKHY", "FISV", "NRDS", "PAYO", "CWAN"
+    "HOOD", "UPST", "RELY", "FLYW",
+    "JKHY", "FISV", "NRDS", "PAYO"
   ],
   "Social_Media": [
-    "GOOGL", "META", "MTCH", "IAC", "NTES", "BIDU", "WBD", "FOXA"
+    "GOOGL", "META", "MTCH", "NTES", "BIDU", "FOXA"
   ],
   "Media_Entertainment": [
     "TTWO", "CMCSA", "CHTR", "LBTYA", "SIRI", "ZM", "DOCU"
   ],
   "EV_Mobility": [
-    "TSLA", "RIVN", "LYFT", "CHPT", "ENPH", "SEDG", "PLUG", "FCEL", "BLNK"
+    "TSLA", "RIVN", "LYFT", "ENPH", "SEDG", "PLUG", "FCEL", "BLNK"
   ]
 }

@@ -46,10 +46,12 @@ pytest tests/ -v
 | AI | HyperCLOVA X HCX-005 (Clova Studio v3 API) |
 | 주가 데이터 | Finnhub API (실시간, 병렬 조회) |
 | 프론트엔드 | Vanilla JS (XSS 방지: textContent 전용) |
-| 테스트 | pytest / AsyncMock (22 passed) |
+| 테스트 | pytest / AsyncMock |
 
 ## 주의사항
 
+- 선택한 섹터에서 고르게 최대 20개 종목만 조회합니다. 종목당 3회 호출하므로 Finnhub 무료 한도(분당 60회)에 맞춘 값입니다.
+- 후보 종목 목록(`backend/data/nasdaq_tickers.json`)은 2026년 12월 15일 나스닥 상장 목록과 대조했습니다. 상장 이전이나 폐지가 생기면 직접 갱신해야 합니다.
 - 본 서비스는 투자 참고용이며, 법적 책임을 지지 않습니다.
 - API 키는 절대 git에 커밋하지 마세요 (`.env`는 `.gitignore`에 포함됨).
 - `/api/recommend` IP당 분당 3회 rate limit 적용.

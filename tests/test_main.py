@@ -77,3 +77,13 @@ def test_recommend_success():
     assert "aggressive" in data
     assert len(data["conservative"]) == 5
     assert data["conservative"][0]["ticker"] == "AAPL"
+
+
+def test_recommend_drops_duplicate_tickers():
+    from backend.main import app, limiter
+    limiter.reset()
+    client = TestClient(app)
+    with patch("backend.main.get_stock_data", new=AsyncMock(return_value=MOCK_STOCKS)), \
+         patch("backend.main.get_recommendations", new=AsyncMock(return_value=MOCK_RECS[:2] + MOCK_RECS[:2])):
+        response = client.post("/api/recommend", json=VALID_BODY)
+    assert [s["ticker"] for s in response.json()["conservative"]] == ["AAPL", "MSFT"]
