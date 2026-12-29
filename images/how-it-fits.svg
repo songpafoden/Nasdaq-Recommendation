@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 608" role="img" aria-label="From ten answers to two lists" font-family="Segoe UI,Helvetica,Arial,sans-serif"><title>From ten answers to two lists</title><style>.t{font-size:20px;font-weight:700;fill:#191919}.b{font-size:15px;font-weight:600;fill:#191919}.s{font-size:13px;fill:#666}.w{font-size:15px;font-weight:600;fill:#fff}.ws{font-size:13px;fill:#fff}.x{fill:#fff;stroke:#c2c2c2;stroke-width:1.5}.d{fill:#fff3ec;stroke:#f47230;stroke-width:1.5}.a{fill:none;stroke:#666;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.n{font-size:13px;font-weight:700;fill:#257de0}</style><rect width="900" height="608" rx="14" fill="#fff" stroke="#e7e7e7"/>
+<text x="24" y="38" class="t">From ten answers to two lists</text>
+<text x="24" y="60" class="s">One request to /api/recommend, step by step</text>
+<rect x="24" y="78" width="852" height="364" rx="12" fill="#f9f9f9" stroke="#e7e7e7"/><rect x="300" y="96" width="290" height="328" rx="12" fill="#fff" stroke="#257de0" stroke-width="2"/><text x="320" y="122" class="b">FastAPI server</text>
+<rect x="320" y="136" width="250" height="60" rx="10" fill="#257de0"/><text x="445.0" y="162.0" class="w" text-anchor="middle">1  Score the answers</text>
+<text x="445.0" y="182.0" class="ws" text-anchor="middle">profile_service.py</text>
+<rect x="320" y="206" width="250" height="60" rx="10" fill="#257de0"/><text x="445.0" y="232.0" class="w" text-anchor="middle">2  Pick up to 20 stocks</text>
+<text x="445.0" y="252.0" class="ws" text-anchor="middle">stock_service.py</text>
+<rect x="320" y="276" width="250" height="60" rx="10" fill="#257de0"/><text x="445.0" y="302.0" class="w" text-anchor="middle">3  Get live numbers</text>
+<text x="445.0" y="322.0" class="ws" text-anchor="middle">stock_service.py</text>
+<rect x="320" y="346" width="250" height="60" rx="10" fill="#257de0"/><text x="445.0" y="372.0" class="w" text-anchor="middle">4  Ask the AI twice</text>
+<text x="445.0" y="392.0" class="ws" text-anchor="middle">ai_service.py</text>
+<rect x="44" y="136" width="170" height="60" rx="10" class="x"/><text x="129.0" y="162.0" class="b" text-anchor="middle">Browser</text>
+<text x="129.0" y="182.0" class="s" text-anchor="middle">10 answers + sectors</text>
+<path class="a" d="M222 166H290M282 159L290 166L282 173"/>
+<rect x="44" y="346" width="170" height="60" rx="10" class="x"/><text x="129.0" y="372.0" class="b" text-anchor="middle">Result page</text>
+<text x="129.0" y="392.0" class="s" text-anchor="middle">5 defensive, 5 aggressive</text>
+<path class="a" d="M290 376H222M230 369L222 376L230 383"/>
+<rect x="668" y="206" width="188" height="60" rx="10" class="d"/><text x="762.0" y="232.0" class="b" text-anchor="middle">nasdaq_tickers.json</text>
+<text x="762.0" y="252.0" class="s" text-anchor="middle">99 stocks, 10 sectors</text>
+<path class="a" d="M660 236H578M586 229L578 236L586 243"/>
+<rect x="668" y="276" width="188" height="60" rx="10" class="x"/><text x="762.0" y="302.0" class="b" text-anchor="middle">Finnhub</text>
+<text x="762.0" y="322.0" class="s" text-anchor="middle">price, P/E, beta, cap</text>
+<path class="a" d="M578 306H660M652 299L660 306L652 313M586 299L578 306L586 313"/>
+<rect x="668" y="346" width="188" height="60" rx="10" class="x"/><text x="762.0" y="372.0" class="b" text-anchor="middle">HyperCLOVA X</text>
+<text x="762.0" y="392.0" class="s" text-anchor="middle">picks and reasons</text>
+<path class="a" d="M578 376H660M652 369L660 376L652 383M586 369L578 376L586 383"/>
+<text x="24" y="474" class="b">What this structure gives you</text>
+<rect x="24" y="488" width="274" height="96" rx="10" class="x"/><text x="40" y="515" class="b">Two points of view</text>
+<text x="40" y="538" class="s">A cautious and a growth-minded</text>
+<text x="40" y="557" class="s">prompt run at the same time</text>
+<rect x="313" y="488" width="274" height="96" rx="10" class="x"/><text x="329" y="515" class="b">No made-up tickers</text>
+<text x="329" y="538" class="s">A pick that is not among the</text>
+<text x="329" y="557" class="s">candidates is dropped</text>
+<rect x="602" y="488" width="274" height="96" rx="10" class="d"/><text x="618" y="515" class="b">Stock list in one file</text>
+<text x="618" y="538" class="s">Edit nasdaq_tickers.json to</text>
+<text x="618" y="557" class="s">choose what can be suggested</text>
+</svg>
